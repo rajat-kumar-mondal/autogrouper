@@ -11,19 +11,21 @@ What changed in each version is listed in the [changelog](https://github.com/raj
 
 ---
 
-## The story 📖
+## The story
 
-While working with large collections of ontology terms and semantic web URIs, a simple need came up: group these strings by their shared prefix. The strings looked like `http://www.w3.org/1999/02/22-rdf-syntax-ns#type`, `http://www.w3.org/2002/07/owl#Class`, `http://purl.obolibrary.org/obo/GO_0001234`, `http://purl.obolibrary.org/obo/RO_0000001`. Hundreds of them, from different namespaces, mixed together in a flat list.
+While I worked with large collections of ontology terms and semantic web URIs, I had a simple need: group these strings by their shared prefix. The strings looked like `http://www.w3.org/1999/02/22-rdf-syntax-ns#type`, `http://www.w3.org/2002/07/owl#Class`, `http://purl.obolibrary.org/obo/GO_0001234`, `http://purl.obolibrary.org/obo/RO_0000001`. Hundreds of them, from different namespaces, mixed together in a flat list.
 
-The obvious question was: does a tool exist that can do this automatically, without being told what the delimiter is, without a predefined schema, without any prior knowledge of the data?
+My question was: does a tool exist that can do this automatically, without being told what the delimiter is, without a predefined schema, without any prior knowledge of the data?
 
-After searching through Python libraries, bioinformatics tools, and string processing utilities, the answer was no. Everything found either required you to specify a delimiter, a regex pattern, or a known prefix list upfront. Nothing could look at a flat list of strings and simply discover the structure on its own.
+I searched Python libraries, bioinformatics tools and string utilities, and found no maintained library that does this. The libraries I found needed a delimiter, a regex pattern or a list of known prefixes.
 
-So `autogrouper` was built to do exactly that.
+The idea is older than this package. Answers and scripts that find prefixes without a delimiter have been public since 2011, and for URIs the `curies` package has a `discover` function that cuts each URI at a delimiter. `autogrouper` puts the task into one tested package and compares the strings with each other.
+
+So I built `autogrouper`.
 
 ---
 
-## What it does ✨
+## What it does
 
 Given a flat list of strings, `autogrouper` automatically finds the shared prefix between strings and groups them under it. You do not need to know the prefix, its length, its delimiter, or how many groups exist. The algorithm discovers all of that from the data.
 
@@ -91,14 +93,14 @@ AutoPrefixGrouper().fit(["GO:0001234", "GO:0005678"]).get_groups()
 
 The algorithm found `GO:000` because that is the longest prefix shared by both strings, not `GO:`. Use `prefix_depth` and `position_index` if you want to control where the prefix stops.
 
-A string with no matching partner receives its own key:
+The last string left over in a block of strings with the same first character receives its own key:
 
 ```python
 AutoPrefixGrouper().fit(["rdf:type", "rdf:label", "owl:Class"]).get_groups()
 # {"owl:Class": ["owl:Class"], "rdf:": ["rdf:label", "rdf:type"]}
 ```
 
-`owl:Class` has no neighbour that starts with `owl:`, so it becomes its own key.
+`owl:Class` has no neighbour that starts with `owl:`, so it becomes its own key. This can also happen to a string that shares a short prefix with a group formed earlier: `["abc", "abd", "axy"]` gives `ab` for the first two and `axy` alone.
 
 ### Showing what follows the prefix
 
@@ -118,7 +120,29 @@ print(g.get_groups(display_group_datatype=True))
 #   {an} = letters and digits
 ```
 
-`{n}` is digits only, `{a}` is letters only, `{an}` is letters and digits, and `{x}` is anything else (ASCII only). A group with nothing after its prefix gets no placeholder. The default is `False`. It also works with `count=True` and `strip_prefix=True`.
+`{n}` is digits only, `{a}` is letters only, `{an}` is letters and digits, and `{x}` is anything else (ASCII only). A group with nothing after its prefix gets no placeholder. These are simple character class labels, as data profiling tools such as FlashProfile and XSystem produce in more detail. The default is `False`. It also works with `count=True` and `strip_prefix=True`.
+
+---
+
+## What to expect, and what not
+
+The grouping is a simple, fast rule. It gives a first look at a list. It is not a canonical clustering.
+
+**The order of the list can change the result.** Strings with the same first character and the same length keep their input order, and the first two decide the prefix.
+
+```python
+AutoPrefixGrouper().fit(["abc", "abd", "axy"]).get_groups()
+# {"ab": ["abc", "abd"], "axy": ["axy"]}
+
+AutoPrefixGrouper().fit(["axy", "abc", "abd"]).get_groups()
+# {"a": ["axy", "abc", "abd"]}
+```
+
+**One short string can take a whole block.** `["user_id", "user_name", "user_email", "u"]` gives one group, `u`.
+
+**Numbered identifiers in order split by their last digits.** 1,000 URIs from `GO_0000001` to `GO_0001000` give 101 groups. The same URIs in random order give a few. With `prefix_depth="/"` they give one group, as expected.
+
+**For URI namespaces, use `prefix_depth`.** Without it, a mixed list of URIs often gives one group keyed `http://`, because all URIs start alike. The next section shows how.
 
 ---
 
@@ -474,7 +498,7 @@ An empty list raises `ValueError`. Duplicate strings are preserved.
 
 ---
 
-## Where can you use this? 🗺️
+## Where can you use this?
 
 `autogrouper` is useful whenever you have a flat list of strings that carry hidden structure in their prefixes and you want to surface that structure without writing custom parsing code.
 
@@ -482,10 +506,10 @@ An empty list raises `ValueError`. Duplicate strings are preserved.
 A SPARQL query returns a flat list of URIs like `http://www.w3.org/1999/02/22-rdf-syntax-ns#type`, `http://www.w3.org/2002/07/owl#Class`, `http://purl.obolibrary.org/obo/GO_0001234`, and `http://purl.obolibrary.org/obo/RO_0000001` all in the same column. The same situation arises with structured web URLs such as `https://www.alliancegenome.org/disease/DOID:9976`, `https://www.alliancegenome.org/disease/DOID:999`, and `https://www.alliancegenome.org/disease/DOID:9993`. `autogrouper` groups both kinds by their shared prefix without a hardcoded prefix list.
 
 **Bioinformatics identifiers:**
-Accession numbers, gene IDs, protein IDs, and pathway identifiers from multiple databases land in the same column. `autogrouper` separates them by their natural prefix pattern (`ENSG`, `hsa-mir`, `UniRef50_`, `IPR`) without you knowing those patterns in advance.
+Accession numbers, gene IDs, protein IDs, and pathway identifiers from multiple databases land in the same column. `autogrouper` separates them by their natural prefix pattern (`ENSG`, `hsa-mir`, `UniRef50_`, `IPR`) without you knowing those patterns in advance. Registry tools such as Bioregistry separate known prefixes. `autogrouper` needs no registry, so it also works on prefixes that no registry lists.
 
 **Log analysis:**
-Cloud service logs, S3 keys, or application log lines share structural prefixes like `prod/api/`, `prod/db/`, `staging/api/`. `autogrouper` groups them so you can analyse each subsystem separately.
+Cloud service logs, S3 keys, or application log lines share structural prefixes like `prod/api/`, `prod/db/`, `staging/api/`. `autogrouper` groups them so you can analyse each subsystem separately. For free text log lines, a log parser such as Drain is the standard tool. `autogrouper` suits keys and paths.
 
 **API and schema exploration:**
 You receive a JSON response or a database schema you have never seen before. Field names like `user_id`, `user_name`, `order_id`, `order_total` carry their own grouping. `autogrouper` surfaces it in one line.
@@ -574,11 +598,15 @@ A string with no matching neighbour forms its own group, with itself as both the
 
 **Why consecutive pairs?**
 
-After sorting, strings from the same namespace land in adjacent positions. The longest shared prefix of any two strings in a namespace is fully captured by looking at the shortest string in that block against its immediate neighbour. No global comparison is needed.
+After sorting, the shortest strings of each block come first. The label of a group is the longest common prefix of the two shortest pending strings. This is a heuristic. It works well when the short strings are typical of their block. Other strings of the block may share only a shorter prefix, and they then form later groups.
+
+**What is known and what is specific**
+
+The table that skips grouped strings is a known technique, the successor-delete structure (Tarjan and van Leeuwen 1984; Brodal 2025). The groups are a choice among the LCP intervals of the sorted list (Abouelhoda, Kurtz and Ohlebusch 2004). What is specific to `autogrouper` is the rule that chooses.
 
 **Complexity**
 
-Time: O(N log N x L) for the sort, plus the matching rounds, where N is the number of strings and L is the average string length. Each round finds the strings that share its prefix by binary search in an alphabetical copy of the list, and a table of live entries skips the strings that earlier rounds already grouped, so a round costs about the size of its own group. The bound holds in every case. Measured on numbered URIs, the time grows with a slope of 1.0 from 2,500 to 800,000 strings, at about 1.4 microseconds per string.
+Time: O(S log N) for the sort and the matching rounds, where N is the number of strings and S is the total number of their characters. With L as the average string length this is O(N log N x L). Each round finds the strings that share its prefix by binary search in an alphabetical copy of the list, and a table of live entries skips the strings that earlier rounds already grouped, so a round costs about the size of its own group. The bound is argued from the code and measured on hostile inputs. It is not formally proved. Measured on numbered URIs, the time grows with a slope of 1.0 from 2,500 to 800,000 strings, at about 1.4 microseconds per string. This timing measures speed only: on numbered identifiers in order, the raw groups have about ten members each.
 
 Before version 0.2.5 every round scanned the whole pending list. The time was O(N squared x L), and the same test gave a slope of 1.97. Before version 0.2.7 a contrived input of equal length strings could still make rounds rescan earlier groups, which cost O(N x L squared). The groups are exactly the same in all versions.
 
@@ -588,15 +616,19 @@ No third party package is needed. Standard library only. Runs on CPython 3.6+.
 
 ---
 
-## AI usage disclosure 🤖
+## AI usage disclosure
 
-This package was built by Rajat Kumar Mondal. The core algorithm, its design, and all architectural decisions are original.
+I built this package. I worked out the grouping rule myself. In a limited search I did not find this exact rule elsewhere. Its building blocks are standard, and older methods for the same task exist.
 
-Claude Sonnet 4.6 by Anthropic was used during development. Specifically, it assisted with code review and edge case identification, writing and refining docstrings, generating and expanding the test suite from an initial set to 301 cases, and structuring and writing this documentation.
+I used Claude Sonnet 4.6 by Anthropic during development. It assisted with code review and edge case identification, writing and refining docstrings, generating and expanding the test suite from an initial set to 301 cases, and structuring and writing this documentation.
 
-The model was accessed through the Claude.ai interface. No other AI tools, code generation assistants, or large language models were used at any stage.
+I accessed the model through the Claude.ai interface.
 
-All output from the model was reviewed manually before inclusion. Every test case was checked against real algorithm output. Any suggested code that did not match observed behaviour was corrected or discarded.
+In December 2026 I used Claude Fable 5.2 through Claude Code to search for earlier work on this task and to revise this page after that search. The code was not changed in that step.
+
+No other AI tools, code generation assistants, or large language models were used at any stage.
+
+I reviewed all output from the model by hand before it went in. I checked every test case against real algorithm output. Any suggested code that did not match observed behaviour was corrected or discarded.
 
 ---
 
