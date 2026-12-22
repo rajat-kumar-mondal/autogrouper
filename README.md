@@ -19,7 +19,7 @@ My question was: does a tool exist that can do this automatically, without being
 
 I searched Python libraries, bioinformatics tools and string utilities, and found no maintained library that does this. The libraries I found needed a delimiter, a regex pattern or a list of known prefixes.
 
-The idea is older than this package. Answers and scripts that find prefixes without a delimiter have been public since 2011, and for URIs the `curies` package has a `discover` function that cuts each URI at a delimiter. `autogrouper` puts the task into one tested package and compares the strings with each other.
+The task is older than this package. Answers and scripts that find prefixes without a delimiter have been public since 2011, and for URIs the `curies` package has a `discover` function that cuts each URI at a delimiter. The rule that `autogrouper` uses is my own, and I did not find it described elsewhere. The package also offers the task in one tested library.
 
 So I built `autogrouper`.
 
