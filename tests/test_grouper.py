@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Rajat Kumar Mondal. SPDX-License-Identifier: AGPL-3.0-or-later
 """
 Tests for AutoPrefixGrouper class.
 363 test cases covering the core algorithm, recursive grouping,

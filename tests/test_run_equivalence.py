@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Rajat Kumar Mondal. SPDX-License-Identifier: AGPL-3.0-or-later
 """The indexed _run must return exactly what the original quadratic _run returned.
 
 reference_run below is the original implementation, copied without change. Every

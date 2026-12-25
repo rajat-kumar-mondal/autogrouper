@@ -8,9 +8,9 @@ authors:
     given-names: "Rajat Kumar"
     email: "rajatmondal925@gmail.com"
     orcid: "https://orcid.org/0009-0001-3070-5269"
-version: "0.2.8"
-date-released: "2026-11-09"
-license: MIT
+version: "0.2.9"
+date-released: "2026-12-25"
+license: AGPL-3.0-or-later
 repository-code: "https://github.com/rajat-kumar-mondal/autogrouper"
 url: "https://pypi.org/project/autogrouper/"
 keywords:

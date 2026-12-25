@@ -3,7 +3,7 @@
 Automatic prefix-based grouping of string collections. No delimiter. No schema. No external dependencies. Pure Python 3.6+.
 
 [![PyPI version](https://badge.fury.io/py/autogrouper.svg)](https://pypi.org/project/autogrouper/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![License: AGPL v3 or later](https://img.shields.io/badge/License-AGPL_v3_or_later-blue.svg)](https://github.com/rajat-kumar-mondal/autogrouper/blob/main/LICENSE)
 [![Python 3.6+](https://img.shields.io/badge/python-3.6+-blue.svg)](https://www.python.org/downloads/)
 [![Tests](https://github.com/rajat-kumar-mondal/autogrouper/actions/workflows/tests.yml/badge.svg)](https://github.com/rajat-kumar-mondal/autogrouper/actions/workflows/tests.yml)
 
@@ -674,7 +674,7 @@ autogrouper/
 │   └── algorithm.svg      # Algorithm diagram source
 ├── tests/
 │   └── test_grouper.py    # 363 test cases
-├── LICENSE                # MIT license
+├── LICENSE                # AGPL license, version 3 or later
 ├── README.md              # Full documentation
 └── pyproject.toml         # Build configuration and metadata
 ```
@@ -689,7 +689,9 @@ Contributions are welcome. If you find a bug, have a feature request, or want to
 
 ## License
 
-MIT 2026
+Copyright (c) 2026 Rajat Kumar Mondal.
+
+`autogrouper` is free software under the GNU Affero General Public License, version 3 or later ([LICENSE](https://github.com/rajat-kumar-mondal/autogrouper/blob/main/LICENSE)), with no warranty. This holds from version 0.2.9 on. Versions up to 0.2.8 stay under the MIT license.
 
 ---
 

@@ -4,10 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autogrouper"
-version = "0.2.8"
+version = "0.2.9"
 description = "Automatic prefix-based grouping of string collections. No delimiter, no schema, no external dependencies."
 readme = "README.md"
-license = "MIT"
+license = "AGPL-3.0-or-later"
 authors = [
     { name = "Rajat Kumar Mondal", email = "rajatmondal925@gmail.com" },
 ]

@@ -6,6 +6,13 @@ Each version lists what was fixed, what was added and what changed in behaviour.
 
 If you use 0.1.0 to 0.2.2, upgrade. Those versions can lose or repeat strings (see 0.2.3).
 
+## 0.2.9 (25 December 2026)
+
+A new license. The code that groups the strings is the same as in 0.2.8.
+
+Changed
+* The license is now the GNU Affero General Public License, version 3 or later. Versions up to 0.2.8 stay under the MIT license.
+
 ## 0.2.8 (9 November 2026)
 
 A new option to show what follows each prefix. Nothing else changes, and the groups are exactly the same.

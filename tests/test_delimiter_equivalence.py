@@ -1,3 +1,4 @@
+# Copyright (c) 2026 Rajat Kumar Mondal. SPDX-License-Identifier: AGPL-3.0-or-later
 """The find based _delimiter_positions must return exactly what the original character loop returned.
 
 reference_positions below is the original implementation, copied without change. The

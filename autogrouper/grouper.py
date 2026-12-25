@@ -1,8 +1,9 @@
+# Copyright (c) 2026 Rajat Kumar Mondal. SPDX-License-Identifier: AGPL-3.0-or-later
 """
 Author: Rajat Kumar Mondal
 
 Created: 2026-11-04
-Last updated: 2026-11-09
+Last updated: 2026-12-25
 
 autogrouper.grouper
 ~~~~~~~~~~~~~~~~~~~
@@ -13,6 +14,9 @@ No external dependencies. Pure Python 3.6+.
 
 Changes
 -------
+0.2.9
+    The license is now the GNU Affero General Public License, version 3 or
+    later. The code is the same as in 0.2.8.
 0.2.8
     New option ``display_group_datatype`` on ``get_groups()``. When True,
     each key ends with a placeholder for what follows the prefix ({n}
