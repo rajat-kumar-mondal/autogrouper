@@ -10,6 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0001-3070-5269"
 version: "0.2.9"
 date-released: "2026-12-25"
+doi: "10.5281/zenodo.25636647"
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/rajat-kumar-mondal/autogrouper"
 url: "https://pypi.org/project/autogrouper/"

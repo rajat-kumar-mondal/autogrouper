@@ -687,6 +687,26 @@ Contributions are welcome. If you find a bug, have a feature request, or want to
 
 ---
 
+## How to cite
+
+If you use `autogrouper` in your work, please cite it:
+
+> Mondal, Rajat Kumar (2026). autogrouper: grouping strings by shared prefix without a delimiter or a schema. Version 0.2.9. Zenodo.
+> https://doi.org/10.5281/zenodo.25636647
+
+```bibtex
+@software{mondal_autogrouper_2026,
+  author  = {Mondal, Rajat Kumar},
+  title   = {autogrouper: grouping strings by shared prefix without a delimiter or a schema},
+  year    = {2026},
+  version = {0.2.9},
+  doi     = {10.5281/zenodo.25636647},
+  url     = {https://github.com/rajat-kumar-mondal/autogrouper}
+}
+```
+
+---
+
 ## License
 
 Copyright (c) 2026 Rajat Kumar Mondal.
